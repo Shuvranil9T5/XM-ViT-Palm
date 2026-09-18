@@ -1,0 +1,54 @@
+seed: 42
+device: auto
+
+data:
+  metadata_csv: data/metadata.csv
+  image_root: data/raw
+  processed_root: data/processed
+
+  train_csv: data/splits/train.csv
+  val_csv: data/splits/val.csv
+  test_csv: data/splits/test.csv
+
+  image_size: 224
+  batch_size: 8
+  num_workers: 0
+
+model:
+  backbone: vit_base_patch16_224
+  pretrained: true
+  dropout: 0.25
+
+  gender_classes: 2
+  age_group_classes: 6
+  ethnicity_classes: 6
+  age_regression: true
+
+training:
+  epochs: 25
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  patience: 7
+  checkpoint_dir: outputs/checkpoints
+  use_amp: true
+
+labels:
+  gender:
+    female: 0
+    male: 1
+
+  age_group:
+    "0-17": 0
+    "18-25": 1
+    "26-35": 2
+    "36-45": 3
+    "46-55": 4
+    "56+": 5
+
+  ethnicity:
+    asian: 0
+    black: 1
+    hispanic: 2
+    middle_eastern: 3
+    white: 4
+    others: 5
